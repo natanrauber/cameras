@@ -1,0 +1,1 @@
+pyinstaller .\cameras.spec --clean

@@ -9,7 +9,7 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        ("C:/dev/cameras/icon.ico", ".")
+        ("assets", "assets")
     ],
     hiddenimports=[],
     hookspath=[],
@@ -34,7 +34,7 @@ exe = EXE(
     strip=False,
     upx=True,
     console=False,
-    icon='icon.ico'
+    icon='assets/icon.ico'
 )
 
 coll = COLLECT(

@@ -1,5 +1,5 @@
 # Set the desired width and height for displaying frames
-display_height: int = 1080
+display_height: int = 768
 display_width: int = int((display_height * (16 / 9)) / 2)
 
 restart_interval = 60 * 10  # reload time in seconds
