@@ -9,6 +9,14 @@ def openStream(url: str) -> cv2.VideoCapture:
 # Create a list of captures
 caps: list[cv2.VideoCapture] = [openStream(e) for e in cfg.stream_urls]
 
+# Shared state read by main.py's loop. It must live in this module:
+# restartAllStreams()/releaseAllStreams() update these globals, and
+# main.py reads them as streams.last_restart_time / streams.exitFlag.
+# Keeping separate copies in main.py meant the restart timer never
+# reset and the loop never saw the quit flag.
+last_restart_time: float = time.time()
+exitFlag: bool = False
+
 def restartStream(cap: cv2.VideoCapture, url: str) -> cv2.VideoCapture:
     cap.release()
     time.sleep(1)

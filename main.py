@@ -9,10 +9,12 @@ from PIL import Image, ImageTk
 import lib.config as cfg
 from lib.ui.window import configWindow
 from lib.utils.resources import resource_path
+from lib import streams
 from lib.streams import caps, releaseAllStreams, restartAllStreams, restartStream
 
-exitFlag: bool = False
-last_restart_time: float = time.time()
+# exitFlag / last_restart_time live in lib.streams (updated by
+# releaseAllStreams() / restartAllStreams()); read them via the
+# streams module so this loop sees the updates.
 
 
 # Release all captures
@@ -45,9 +47,9 @@ canvas: Canvas = Canvas(
 canvas.pack()
 
 
-while not exitFlag:
+while not streams.exitFlag:
     current_time = time.time()
-    elapsed_time = current_time - last_restart_time
+    elapsed_time = current_time - streams.last_restart_time
 
     # Check if it's time to restart the streams
     if elapsed_time >= cfg.restart_interval:
