@@ -44,6 +44,15 @@ canvas: Canvas = Canvas(
 )
 canvas.pack()
 
+# A single canvas image item, updated in place each frame. Creating a
+# new item per frame (the old code) left every previous item on the
+# canvas forever, so the item count grew without bound.
+canvas_image_id = canvas.create_image(0, 0, anchor=tk.NW)
+# Keep a reference to the PhotoImage currently on the canvas: Tkinter
+# does not retain it, so letting it be garbage-collected blanks the
+# displayed frame.
+displayed_image = None
+
 
 while not exitFlag:
     current_time = time.time()
@@ -82,6 +91,7 @@ while not exitFlag:
         img_pil = Image.fromarray(img_rgb)
         img_tk = ImageTk.PhotoImage(image=img_pil)
 
-        # Update the Canvas with the new image
-        canvas.create_image(0, 0, anchor=tk.NW, image=img_tk)
+        # Update the Canvas with the new image, reusing the same item
+        canvas.itemconfig(canvas_image_id, image=img_tk)
+        displayed_image = img_tk
         root.update()
