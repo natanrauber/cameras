@@ -44,8 +44,14 @@ canvas: Canvas = Canvas(
 )
 canvas.pack()
 
+# Pace the main loop to about 30 frames per second. Without this the
+# loop spins as fast as cap.read() returns, burning a full CPU core
+# (and re-reading buffered frames) even when nothing new is displayed.
+FRAME_INTERVAL = 1 / 30
+
 
 while not exitFlag:
+    frame_start = time.monotonic()
     current_time = time.time()
     elapsed_time = current_time - last_restart_time
 
@@ -85,3 +91,9 @@ while not exitFlag:
         # Update the Canvas with the new image
         canvas.create_image(0, 0, anchor=tk.NW, image=img_tk)
         root.update()
+
+    # Sleep off whatever is left of this frame's budget (nothing if
+    # reading/converting the frames already took longer than that).
+    remaining = FRAME_INTERVAL - (time.monotonic() - frame_start)
+    if remaining > 0:
+        time.sleep(remaining)
