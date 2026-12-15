@@ -15,7 +15,9 @@ def restartStream(cap: cv2.VideoCapture, url: str) -> cv2.VideoCapture:
     return openStream(url)
 
 
-def restartAllStreams():
+# event is passed by the Tkinter <F5> binding in main.py and ignored;
+# the periodic restart in the main loop calls this with no argument.
+def restartAllStreams(event=None):
     print("Restarting streams...")
     global last_restart_time
     for i, cap in enumerate(caps):
